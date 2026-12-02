@@ -1,17 +1,17 @@
 # VIINA 2.0 / Violent Incident Information from News Articles 
-## 2022 Russian Invasion of Ukraine
+## Russia's Full-Scale Invasion of Ukraine (2022-present)
 
 ![Control](Figures/Maps/ctr_anim_latest.gif) (territorial control)
 
 ![All events](Figures/Maps/map_anim_latest.gif) (events)
 
-VIINA/ВІЙНА/ВОЙНА/WAR 2.0 is a near-real time multi-source event data system for the 2022 Russian Invasion of Ukraine. These data are based on news reports from Ukrainian and Russian media, which were geocoded and classified into standard conflict event categories through machine learning. In addition to raw events, VIINA also includes data on territorial control, at the level of individual populated places.
+VIINA/ВІЙНА/ВОЙНА/WAR 2.0 is a near-real time multi-source event data system for the Russian-Ukrainian War (since Russia's full-scale invasion in February 2022). These data draw on news reports from Ukrainian and Russian media, which we geocoded and classified into standard conflict event categories through machine learning. In addition to raw events, VIINA also includes data on territorial control, at the level of individual populated places.
 
-These data are GIS-ready, with temporal precision down to the minute. Each observation is accompanied by full source information, text and URLs.
+These data are GIS-ready, with temporal precision down to the minute. Full source information, text and URLs accompany each observation.
 
-VIINA is updated daily, and is freely available for use by students, journalists, policymakers, and everyday researchers under an [Open Database License (ODbL)](#open-data-commons-open-database-license). 
+We update VIINA daily. Students, journalists, policymakers, and everyday researchers can use it freely under an [Open Database License (ODbL)](#open-data-commons-open-database-license). 
 
-The most recent versions these data are available as a comma-delimited-text (csv) files within the following compressed ZIP archives:
+We provide the most recent versions of these data as comma-delimited-text (csv) files within the following compressed ZIP archives:
 
 - [Data/control_latest_2022.zip](https://github.com/zhukovyuri/VIINA/tree/master/Data/control_latest_2022.zip) | Territorial control daily status for 2022 (GeoNames locations)
 - [Data/control_latest_2023.zip](https://github.com/zhukovyuri/VIINA/tree/master/Data/control_latest_2023.zip) | Territorial control daily status for 2023 (GeoNames locations)
@@ -41,9 +41,9 @@ The most recent versions these data are available as a comma-delimited-text (csv
 
 Note that each event data release includes both raw event reports (`event_info`, `event_labels`) and a simplified, de-duplicated data file (`event_1pd`). The latter uses a "one-per-day" filter to remove potential duplicate event reports, by treating multiple event reports of the same type (i.e. same combination of actor and tactic labels) in the same populated place on the same day as a single unique event.
 
-Previous data versions are available by request (email me).
+Email me to request previous data versions.
 
-Also included are tessellated geometries of Ukrainian populated places, which were used to create some of the maps on this site. These can be matched to the territorial control data by the variable `geonameid` (`control*` datasets) or `kod` (`kontrol*` datasets):
+We also include tessellated geometries of Ukrainian populated places, which we used to create some of the maps on this site. You can match these to the territorial control data by the variable `geonameid` (`control*` datasets) or `kod` (`kontrol*` datasets):
 
 - [Data/gn_UA_tess.geojson](https://github.com/zhukovyuri/VIINA/tree/master/Data/gn_UA_tess.geojson)  (N = 33,141 populated places)
 - [Data/katotth_UA_tess.geojson](https://github.com/zhukovyuri/VIINA/tree/master/Data/katotth_UA_tess.geojson)  (N = 29,724 populated places)
@@ -54,7 +54,7 @@ For additional information on VIINA (1.0) and illustrative analyses, see:
 
 Please cite VIINA 2.0 data as:
 
- - Zhukov, Yuri and Natalie Ayers (2023). "VIINA 2.0: Violent Incident Information from News Articles on the 2022 Russian Invasion of Ukraine." Cambridge, MA: Harvard University. ([https://github.com/zhukovyuri/VIINA](github.com/zhukovyuri/VIINA), accessed [DATE]).
+ - Zhukov, Yuri and Natalie Ayers (2023). "VIINA 2.0: Violent Incident Information from News Articles on the 2022 Russian Invasion of Ukraine." Washington, DC: Georgetown University. ([https://github.com/zhukovyuri/VIINA](github.com/zhukovyuri/VIINA), accessed [DATE]).
 
 Corrections, feedback welcome: 
 
@@ -73,34 +73,38 @@ Learn more about *VIINA*:
 
 ![Current status](Figures/Maps/map_ctr_latest.png)
 
-VIINA data on territorial control are based on four sources: 
+VIINA data on territorial control draw on five sources: 
 
 1. VIINA event reports on territorial control
 2. Polygon map layers from DeepStateMap (Ukraine)
 3. Polygon map layers from Institute for the Study of War (U.S.)
-4. Crowdsourced control maps from Wikipedia 
+4. Frontline layer from UAControlMap, Project Owl (international)
+5. Crowdsourced control maps from Wikipedia 
 
-In cases where these data sources disagree, a "majority vote" rule is used to determine whether a populated place is under the control of Ukrainian forces, Russian forces, or is being actively contested between the two. If these "votes" are evenly split, ties are broken in favor of DeepStateMap.
+In cases where these data sources disagree, we use a "majority vote" rule to determine whether Ukrainian forces control a populated place, Russian forces control it, or the two sides actively contest it. If these "votes" split evenly (e.g. on dates when only four of the five are available), we break ties in favor of DeepStateMap.
 
-Note that Institute for the Study of War (ISW) territorial control data are updated less frequently than the other three sources. 
+Note that the Institute for the Study of War (ISW) updates its territorial control data less frequently than the other sources do. 
 
-Territorial control data are available for two sets of geographic units.
+We provide territorial control data for two sets of geographic units.
 The first (`control`) includes full set of Ukrainian populated places in the [GeoNames gazetteer](https://www.geonames.org/) (N = 33,141), with feature_code's beginning in PPL\*.
-The second (`kontrol`) uses Ukraine's national register of administrative divisions, [KATOTTH](https://en.wikipedia.org/wiki/Codifier_of_administrative-territorial_units_and_territories_of_territorial_communities) (N = 29,724), which can be more easily merged with official government statistics.
+The second (`kontrol`) uses Ukraine's national register of administrative divisions, [KATOTTH](https://en.wikipedia.org/wiki/Codifier_of_administrative-territorial_units_and_territories_of_territorial_communities) (N = 29,724), which users can merge more easily with official government statistics.
 
 Each territorial control dataset includes the following fields:
 
-- `geonameid` (in `control*` datasets only): Numeric ID of populated place (can be linked to geometries in [gn_UA_tess.geojson](https://github.com/zhukovyuri/VIINA/tree/master/Data/gn_UA_tess.geojson))
-- `kod` (in `kontrol*` datasets only): KATOTTH code of populated place (can be linked to geometries in [katotth_UA_tess.geojson](https://github.com/zhukovyuri/VIINA/tree/master/Data/katotth_UA_tess.geojson))
+
+- `geonameid` (in `control*` datasets only): Numeric ID of populated place (corresponds to geometries in [gn_UA_tess.geojson](https://github.com/zhukovyuri/VIINA/tree/master/Data/gn_UA_tess.geojson))
+- `kod` (in `kontrol*` datasets only): KATOTTH code of populated place (corresponds to geometries in [katotth_UA_tess.geojson](https://github.com/zhukovyuri/VIINA/tree/master/Data/katotth_UA_tess.geojson))
 - `date`: Date of map update (YYYYMMDD)
 - `status_wiki`: Reported control status (UA/RU/CONTESTED), from Wikipedia crowdsourced maps
 - `status_boost`: Reported control status (UA/RU/CONTESTED), from Wikipedia "boosted" by VIINA event reports
 - `status_dsm`: Reported control status (UA/RU/CONTESTED), from DeepStateMap
 - `status_isw`: Reported control status (UA/RU/CONTESTED), from Institute for the Study of War
+- `status_ucm`: Reported control status (UA/RU/CONTESTED), from UAControlMap
+- `distfront_ucm`: Distance, in kilometers, to UAControlMap's frontline
 - `status`: Reported control status (UA/RU/CONTESTED), "majority vote" of wiki, boost and dsm 
 - `vcontrol_version`: Date and time of VIINA territorial control data release
 
-Note that the structure of these data have recently changed. Starting October 13, 2024, the data files are split by calendar year. Each yearly file follows the same "long" panel data format (rows are daily observations for each populated place, columns are control status from different sources).  
+Note that the structure of these data has recently changed. Starting October 13, 2024, we split the data files by calendar year. Each yearly file follows the same "long" panel data format (rows are daily observations for each populated place, columns are control status from different sources).  
 
 
 ## Event Data
@@ -130,7 +134,7 @@ Using an automated web scraping routine (which runs every 6 hours), VIINA extrac
 
 ## Geocoding
 
-Events were geo-located by place names mentioned in the text of each news report, using APIs from Yandex and OpenStreetMaps. All unique geocoded locations were manually inspected for false positive and false negative matches.
+We geo-located events using place names from the text of each news report, with APIs from Yandex and OpenStreetMaps. We manually inspected all unique geocoded locations for false positive and false negative matches.
 
 Geocoding precision ranges from street-level (`GEO_PRECISION="STREET"`) to province-level (`GEO_PRECISION="ADM1"`).
 
@@ -181,13 +185,13 @@ The data currently include the following event categories:
 - `t_milcas`: Event report mentions military casualties
 - `t_civcas`: Event report mentions civilian casualties
 
-VIINA 2.0 uses a BERT-based transformer model ([Devlin, et al., 2018](https://doi.org/10.48550/arXiv.1810.04805)) to classify news headlines into the above event categories. Transformers, first developed by Google in 2017, are a class of neural networks that can provide significant performance and efficiency gains over previous generations of recurrent neural networks (RNNs) and convolutional neural networks (CNNs) by using attention, which tracks relationships between elements of the data and enabling significant parallelization. One high-performing and widely-utilized transformer model is Bidirectional Encoder Representations from Transformers (BERT), developed by Google in 2018. This model uses only transformer encoder layers, whereas other models make use of both encoders and decoders, or only decoders. 
+VIINA 2.0 uses a BERT-based transformer model ([Devlin, et al., 2018](https://doi.org/10.48550/arXiv.1810.04805)) to classify news headlines into the above event categories. Google first developed transformers in 2017. They are a class of neural networks that can provide significant performance and efficiency gains over previous generations of recurrent neural networks (RNNs) and convolutional neural networks (CNNs) by using attention, which tracks relationships between elements of the data and enables significant parallelization. One high-performing and widely used transformer model is Bidirectional Encoder Representations from Transformers (BERT), which Google developed in 2018. This model uses only transformer encoder layers, whereas other models make use of both encoders and decoders, or only decoders. 
 
-We employ an iteration of the BERT-base model, pre-trained using 12 transformer layers, 110 million parameters, and 3.3 billion words. Specifically, we use [KoichiYasouka's bert-base-slavic-cyrillic-upos model](https://huggingface.co/KoichiYasuoka/bert-base-slavic-cyrillic-upos), an iteration of the [ruBERT](https://huggingface.co/ai-forever/ruBert-base)-base model trained on Belarusian, Bulgarian, Russian, Serbian, and Ukrainian texts for part-of-speech tasks. We fine-tune this model for classification using a labeled random subset of the Ukrainian and Russian news headlines scraped for VIINA and use the resulting fully-trained model to categorize all VIINA headlines. 
+We employ an iteration of the BERT-base model, which its developers pre-trained using 12 transformer layers, 110 million parameters, and 3.3 billion words. Specifically, we use [KoichiYasouka's bert-base-slavic-cyrillic-upos model](https://huggingface.co/KoichiYasuoka/bert-base-slavic-cyrillic-upos), an iteration of the [ruBERT](https://huggingface.co/ai-forever/ruBert-base)-base model that its developer trained on Belarusian, Bulgarian, Russian, Serbian, and Ukrainian texts for part-of-speech tasks. We fine-tune this model for classification using a labeled random subset of the Ukrainian and Russian news headlines scraped for VIINA and use the resulting fully-trained model to categorize all VIINA headlines. 
 
 The previous version of VIINA (1.0) used an RNN model with long short-term memory (LSTM) ([Hochreiter and Schmidhuber, 1997](https://doi.org/10.1162/neco.1997.9.8.1735)). LSTMs are well-suited for learning problems related to sequential data, such as sequences of words of differential length, where the vocabulary is potentially large, and where the long-term context and dependencies between inputs are potentially informative for classification (i.e. where word order and context matters, and the bag-of-words assumption is problematic). 
 
-Below is a comparison of out-of-sample classification accuracy statistics --- areas under the Receiver-Operator Characteristic (AUC ROC) curves --- for the BERT (`roc_bert`) and LSTM (`roc_lstm`) models. These statistics can be interpreted as the probability that the model assigns a higher predicted probability to a randomly chosen event (e.g. `t_mil=1`) than to a randomly chosen non-event (e.g. `t_mil=0`). An AUC of 1 indicates perfect out-of-sample accuracy. An AUC of 0.50 indicates that a model performs no better than random classification. AUCs can be particularly useful in evaluating predictive performance for categories with high class imbalance (i.e. rare events, with a lot of 0's and very few 1's).  
+Below is a comparison of out-of-sample classification accuracy statistics --- areas under the Receiver-Operator Characteristic (AUC ROC) curves --- for the BERT (`roc_bert`) and LSTM (`roc_lstm`) models. You can interpret these statistics as the probability that the model assigns a higher predicted probability to a randomly chosen event (e.g. `t_mil=1`) than to a randomly chosen non-event (e.g. `t_mil=0`). An AUC of 1 indicates perfect out-of-sample accuracy. An AUC of 0.50 indicates that a model performs no better than random classification. AUCs can be particularly useful in evaluating predictive performance for categories with high class imbalance (i.e. rare events, with a lot of 0's and very few 1's).  
 
 As the table suggests, BERT universally dominates LSTM on this metric:
 
@@ -216,21 +220,21 @@ As the table suggests, BERT universally dominates LSTM on this metric:
 |t_retreat   |       1| 0.9918534| 0.4949084|
 |t_airalert  |       5| 0.8078029| 0.7219713|
 
-As a general rule of thumb, we urge users of VIINA data to avoid variables for which the out-of-sample AUC is less than 0.80. Some additional caution is warranted here, since the randomly-selected data sample used to evaluate out-of-sample predictive accuracy has limited positive examples for some variables (e.g. `t_raid` and `t_occupy` each have only one positive instance in this table). 
+As a general rule of thumb, we urge users of VIINA data to avoid variables for which the out-of-sample AUC is less than 0.80. This calls for some additional caution, since the randomly selected data sample we used to evaluate out-of-sample predictive accuracy has limited positive examples for some variables (e.g. `t_raid` and `t_occupy` each have only one positive instance in this table). 
 
-While VIINA 1.0 will no longer be updated, the most recent version is available in archived form here:
+We no longer update VIINA 1.0, but you can find its most recent version in archived form here:
 - [Data/PreviousVersions/event_info_latest_v1.zip](https://github.com/zhukovyuri/VIINA/tree/master/Data/PreviousVersions/event_info_latest_v1.zip) | Raw event reports (locations, dates, urls, headlines)
 - [Data/PreviousVersions/event_labels_latest_v1.zip](https://github.com/zhukovyuri/VIINA/tree/master/Data/PreviousVersions/event_labels_latest_v1.zip) | Event reports labeled by actor and tactic (from LSTM model)
 - [Data/PreviousVersions/event_1pd_latest_v1.zip](https://github.com/zhukovyuri/VIINA/tree/master/Data/PreviousVersions/event_1pd_latest_v1.zip) | De-duplicated event reports and labels ("one-per-day" filter)
 
-There are two versions of each variable included in the VIINA dataset:
+The VIINA dataset includes two versions of each variable:
 
 1. Predicted probability that event belongs to each category, from the BERT model: Floating point, from 0 to 1.
 2. Binary indicators (ending with "\_b"): binary integer, coded 0 or 1.
 
-We selected thresholds for dichotomizing the predicted probabilities by maximizing the F1 score against a pre-labeled (out-of-sample) test set. The F1 score is equivalent to the harmonic mean of precision and recall, or TP/(TP + 1/2(FP+FN)), where TP is the number of true positives, FP is false positives, and FN is false negatives. For each variable, the algorithm considers every potential cutoff ranging from 0 to 1, compares the resulting binary values to "true" labels, calculates the F1 score, and selects the cutoff that maximizes this score. These cutoffs are different for each variable, and are enumerated in the table below.
+We selected thresholds for dichotomizing the predicted probabilities by maximizing the F1 score against a pre-labeled (out-of-sample) test set. The F1 score is equivalent to the harmonic mean of precision and recall, or TP/(TP + 1/2(FP+FN)), where TP is the number of true positives, FP is false positives, and FN is false negatives. For each variable, the algorithm considers every potential cutoff ranging from 0 to 1, compares the resulting binary values to "true" labels, calculates the F1 score, and selects the cutoff that maximizes this score. These cutoffs differ for each variable, and the table below enumerates them.
 
-Below are detailed out-of-same prediction accuracy statistics for each variable, along with the cutoffs for dichotomizing each variable (cutoff_01).
+Below are detailed out-of-sample prediction accuracy statistics for each variable, along with the cutoffs for dichotomizing each variable (cutoff_01).
 
 |variable    |  f1-score| support|  accuracy|   roc-auc| thresholds|
 |:-----------|---------:|-------:|---------:|---------:|----------:|
@@ -260,13 +264,13 @@ Below are detailed out-of-same prediction accuracy statistics for each variable,
 |t_milcas    | 0.5000000|      25| 0.9641379| 0.9379143|        0.5|
 |t_civcas    | 0.7083333|      50| 0.9613793| 0.9578667|        0.5|
 
-This table is available in csv format here: 
+Users can find this table in csv format here:
 
 - [classification_report_bert.csv](https://github.com/zhukovyuri/VIINA/tree/master/Diagnostics/classification_report_bert.csv)
 
-Note that these statistics are subject to change, as new events are added to the corpus and as the training set expands.
+Note that these statistics may change, as we add new events to the corpus and as the training set expands.
 
-Below are illustrative word clouds for several categories of events. The font size is proportional to word frequencies in news wire headlines predicted as being most likely to belong to each topic category (99th percentile of predicted probability). The clouds are for out-of-sample predictions on the full set of news stories in the corpus. 
+Below are illustrative word clouds for several categories of events. The font size is proportional to word frequencies in the news wire headlines that the model predicts as most likely to belong to each topic category (99th percentile of predicted probability). The clouds show out-of-sample predictions on the full set of news stories in the corpus. 
 
 ### Events about war/military operations (t_mil_*)
 
@@ -476,7 +480,7 @@ De-duplicated event reports and labels ([Data/event_1pd_latest_2022.zip](https:/
 
 ## Open Data Commons Open Database License
 
-VIINA data are made available under the [Open Database License (ODbL)](http://opendatacommons.org/licenses/odbl/1.0/). Any rights in individual contents of the database are licensed under the [Database Contents License](http://opendatacommons.org/licenses/dbcl/1.0/).
+We make VIINA data available under the [Open Database License (ODbL)](http://opendatacommons.org/licenses/odbl/1.0/). We license any rights in individual contents of the database under the [Database Contents License](http://opendatacommons.org/licenses/dbcl/1.0/).
 
 We observe, and request that you observe, ODbL Standards, which are as follows.
 
