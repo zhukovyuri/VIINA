@@ -101,7 +101,7 @@ Each territorial control dataset includes the following fields:
 - `status_isw`: Reported control status (UA/RU/CONTESTED), from Institute for the Study of War
 - `status_ucm`: Reported control status (UA/RU/CONTESTED), from UAControlMap
 - `distfront_ucm`: Distance, in kilometers, to UAControlMap's frontline
-- `status`: Reported control status (UA/RU/CONTESTED), "majority vote" of wiki, boost and dsm 
+- `status`: Reported control status (UA/RU/CONTESTED), "majority vote" of wiki, boost, dsm, isw and ucm 
 - `vcontrol_version`: Date and time of VIINA territorial control data release
 
 Note that the structure of these data has recently changed. Starting October 13, 2024, we split the data files by calendar year. Each yearly file follows the same "long" panel data format (rows are daily observations for each populated place, columns are control status from different sources).  
